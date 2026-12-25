@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+    --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+    --color-brand: #0364d2;
+    --color-night: #07143a;
+    --color-ink: #0b1433;
+    --color-mist: #eef3fa;
+    --color-soil: #0d2044;
+    /* The space between two sections of the page. */
+    --spacing-section: clamp(7.5rem, 14vw, 13rem);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        background: white;
+        color: var(--color-ink);
+    }
+    button {
+        cursor: pointer;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-brand);
+        outline-offset: 3px;
+    }
+    .on-dark :focus-visible {
+        outline-color: white;
+    }
+    /* A white panel inside a dark section. */
+    .on-dark .on-light :focus-visible {
+        outline-color: var(--color-brand);
+    }
+}
+
+/* Headlines are a little wider than the text. */
+@utility headline {
+    font-stretch: 112%;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+}
+
+/* Blends a painting into the colour above it. */
+@utility fade-top {
+    mask-image: linear-gradient(transparent, black 30%);
+}
+
+/* Runs to the edges of the screen, and starts in line with the text above it. */
+.slider {
+    --side: max(1rem, (100vw - 1280px) / 2 + 2rem);
+    padding-inline: var(--side);
+    scroll-padding-inline: var(--side);
+    scrollbar-width: none;
+}
+@media (min-width: 640px) and (max-width: 1280px) {
+    .slider {
+        --side: 2rem;
+    }
+}
+
+/* A card that just arrived in a column of the board. */
+.card-in {
+    animation: card-in 0.3s ease-out;
+}
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+/* A post that is being made comes up in blocks. */
+.being-made {
+    animation: being-made 2.5s steps(8) both;
+}
+@keyframes being-made {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .card-in,
+    .being-made {
+        animation: none;
+    }
+}

@@ -1,0 +1,97 @@
+/* The build renames these images whenever they change, so a browser never
+   shows an old painting in a new frame. */
+
+/* The text stands a finger above Deeno's head, which is at 11.8% of the width
+   of the painting, counted from the bottom. The hero is a little shorter than
+   the screen, so its edge shows before you scroll. */
+.hero {
+    /* Larger numbers zoom in. It has to stay as wide as the screen. */
+    --art: max(100vw, 50rem);
+    --sky: max(100vw, 52rem);
+    padding-top: clamp(8.5rem, 20svh, 12.5rem);
+    min-height: min(100svh - 4.5rem, 57rem);
+    padding-bottom: calc(var(--art) * 0.118 + 3rem);
+}
+/* On tall screens, most of the extra space goes above the text. */
+.hero::before {
+    content: "";
+    flex-grow: 3;
+}
+/* The paintings sit on the bottom edge. The sky's top colour fills
+   what is above them. */
+.scene {
+    background: #011a6e;
+}
+.scene-layer {
+    position: absolute;
+    bottom: calc(var(--art) * -0.0216);
+    left: 50%;
+    width: var(--art);
+    aspect-ratio: 2172 / 572;
+    translate: -50%;
+}
+.scene-back {
+    bottom: calc(var(--sky) * -0.141);
+    width: var(--sky);
+    aspect-ratio: 3 / 2;
+    background: url(./art/back.webp) 0 0 / 100% 100%;
+    /* Blends the top edge into the solid colour. */
+    mask-image: linear-gradient(transparent, black 18%);
+}
+.scene-front {
+    background: url(./art/front.webp) 0 0 / 100% 100%;
+}
+/* The crew stands a little right of the middle. Centred, it fits a phone. */
+@media (max-width: 639px) {
+    .scene-front,
+    .scene-light {
+        left: calc(50% - var(--art) * 0.022);
+    }
+}
+/* Sharp squares when enlarged. When shrunk, that would drop some of them. */
+@media (min-resolution: 1.5dppx), (min-width: 2172px) {
+    .scene-layer {
+        image-rendering: pixelated;
+    }
+}
+/* Deepens the sky behind the headline. */
+.scene-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(1 26 110 / 0.6) 60%, transparent 82%);
+}
+/* The glow of the film light. */
+.scene-light {
+    background: radial-gradient(
+        ellipse 11% 33% at 47% 67%,
+        rgb(255 190 110 / 0.55),
+        transparent
+    );
+    animation: glow 4s ease-in-out infinite alternate;
+}
+@keyframes glow {
+    from {
+        opacity: 0.75;
+    }
+}
+
+/* The sea and sky stay behind while the cliff scrolls away. */
+@supports (animation-timeline: scroll()) {
+    .scene-back {
+        animation: drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+    }
+}
+@keyframes drift {
+    to {
+        transform: translateY(22vh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scene-back,
+    .scene-light {
+        animation: none;
+    }
+}

@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env files
+.env*
+!.env.example
+
+# deploy
+.vercel/
+
+# original paintings, too big for git
+/apps/web/assets/
+
+# example videos, only on this machine for now
+/apps/web/public/examples/
+
+# local
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.pem
+.claude/settings.local.json

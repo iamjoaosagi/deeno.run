@@ -1,0 +1,28 @@
+{
+    "name": "@deeno/db",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/client.ts",
+        "./queries/*": "./src/queries/*.ts",
+        "./*": "./src/schema/*.ts"
+    },
+    "scripts": {
+        "generate": "drizzle-kit generate",
+        "migrate": "drizzle-kit migrate",
+        "studio": "drizzle-kit studio",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "drizzle-orm": "^0.45.4",
+        "pg": "^8",
+        "zod": "^4"
+    },
+    "devDependencies": {
+        "@types/node": "^24",
+        "@types/pg": "^8",
+        "drizzle-kit": "^0.31",
+        "typescript": "^5"
+    }
+}

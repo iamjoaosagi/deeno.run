@@ -1,0 +1,33 @@
+/* The painting sits on the bottom edge. The film light is the highest thing in
+   it, at 14.7% of the width. The text is in the middle of the sky above that. */
+.closing {
+    --art: max(100vw, 60rem);
+    --space: clamp(5rem, 8vw, 7.5rem);
+    padding-top: var(--space);
+    padding-bottom: calc(var(--art) * 0.147 + var(--space));
+    background: #000b53;
+}
+.closing-art {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: var(--art);
+    max-width: none;
+    translate: -50%;
+    mask-image: linear-gradient(transparent, black 30%);
+}
+/* Sharp squares when enlarged. When shrunk, that would drop some of them. */
+@media (min-resolution: 1.5dppx), (min-width: 2172px) {
+    .closing-art {
+        image-rendering: pixelated;
+    }
+}
+/* The grass gets darker, and becomes the footer. */
+.closing::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--art) * 0.05);
+    background: linear-gradient(transparent, var(--color-soil));
+}

@@ -1,0 +1,36 @@
+{
+    "name": "deeno",
+    "version": "0.0.0",
+    "description": "The open-source AI marketing team. It knows your brand, makes your content and learns from the results",
+    "private": true,
+    "type": "module",
+    "license": "AGPL-3.0-or-later",
+    "scripts": {
+        "dev": "pnpm --filter @deeno/web dev",
+        "build": "pnpm -r --if-present run build",
+        "lint": "pnpm -r --if-present run lint",
+        "typecheck": "pnpm -r --if-present run typecheck",
+        "test": "pnpm -r --if-present run test",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "db:generate": "pnpm --filter @deeno/db generate",
+        "db:migrate": "pnpm --filter @deeno/db migrate",
+        "db:studio": "pnpm --filter @deeno/db studio"
+    },
+    "devDependencies": {
+        "prettier": "^3.10.3",
+        "typescript": "^5",
+        "prettier-plugin-tailwindcss": "^0.8.1"
+    },
+    "engines": {
+        "node": ">=24"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.30.1",
+            "onFail": "download"
+        }
+    },
+    "packageManager": "pnpm@12.30.1"
+}
