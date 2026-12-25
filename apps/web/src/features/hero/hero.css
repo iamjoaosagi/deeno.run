@@ -5,12 +5,43 @@
    of the painting, counted from the bottom. The hero is a little shorter than
    the screen, so its edge shows before you scroll. */
 .hero {
+    /* As large as fits on two lines: the longest is 8.69 times as wide as the
+       text is high. */
+    --headline: max(2rem, (100vw - 2rem) / 8.9);
+    --line: calc(var(--headline) * 8.69);
+    /* The text and the form share one width. On a phone, that is the width of
+       the headline, and the text gets the size that fills it. The numbers are
+       the widths of its longest line, like the one above. */
+    --column: var(--line);
+    --text: calc(var(--column) / 17.4);
+    --note: clamp(0.87rem, var(--column) / 24.1, 0.9375rem);
     /* Larger numbers zoom in. It has to stay as wide as the screen. */
     --art: max(100vw, 50rem);
     --sky: max(100vw, 52rem);
     padding-top: clamp(8.5rem, 20svh, 12.5rem);
     min-height: min(100svh - 4.5rem, 57rem);
     padding-bottom: calc(var(--art) * 0.118 + 3rem);
+}
+/* Three lines that end where the sentence pauses. The first two are equally
+   long, so small text still fills the width. */
+@media (min-width: 340px) and (max-width: 459.98px) {
+    .hero {
+        --text: calc(var(--column) / 21.2);
+    }
+    .hero-text span {
+        display: block;
+        white-space: nowrap;
+    }
+}
+/* Two lines. From here to 1200px, the headline, the text and the form grow
+   together, from the width they share on a phone to their full size. */
+@media (min-width: 460px) {
+    .hero {
+        --more: calc(min(100vw, 1200px) - 460px);
+        --headline: calc(3rem + var(--more) * 0.03784);
+        --text: calc(0.978rem + var(--more) * 0.00318);
+        --column: calc(var(--text) * 26.62);
+    }
 }
 /* On tall screens, most of the extra space goes above the text. */
 .hero::before {
@@ -52,6 +83,25 @@
 @media (min-resolution: 1.5dppx), (min-width: 2172px) {
     .scene-layer {
         image-rendering: pixelated;
+    }
+}
+/* Wider screens don't get larger pixels, but more of the coast: the same scene
+   at its real size, with 1652px painted on each side. */
+@media (min-width: 2173px) {
+    .hero {
+        --art: max(2172px, 100vw * 2172 / 5476);
+        --sky: var(--art);
+    }
+    .scene-front {
+        width: calc(var(--art) * 5476 / 2172);
+        aspect-ratio: 5476 / 572;
+        background-image: url(./art/front-wide.webp);
+    }
+    .scene-back {
+        bottom: calc(var(--sky) * -0.0102);
+        width: calc(var(--sky) * 5476 / 2172);
+        aspect-ratio: 5476 / 1164;
+        background-image: url(./art/back-wide.webp);
     }
 }
 /* Deepens the sky behind the headline. */

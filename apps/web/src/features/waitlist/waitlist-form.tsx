@@ -65,7 +65,9 @@ export function WaitlistForm({ note }: { note?: string }) {
                 )}
 
                 {state.status === "idle" && note && (
-                    <p className="mt-3 text-[15px] text-balance">{note}</p>
+                    <p className="mt-3 text-(length:--note) text-balance">
+                        {note}
+                    </p>
                 )}
             </div>
         </div>

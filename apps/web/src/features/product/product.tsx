@@ -44,7 +44,7 @@ export function Product() {
                 goes ahead, and how closely you want to follow along.
             </p>
 
-            <div className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-12">
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 lg:grid-cols-12">
                 <div className="on-dark relative isolate flex flex-col overflow-hidden bg-[#0b55d3] text-white lg:col-span-4">
                     <Text
                         title="New ideas every morning"
