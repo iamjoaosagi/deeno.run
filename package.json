@@ -15,7 +15,8 @@
         "format:check": "prettier --check .",
         "db:generate": "pnpm --filter @deeno/db generate",
         "db:migrate": "pnpm --filter @deeno/db migrate",
-        "db:studio": "pnpm --filter @deeno/db studio"
+        "db:studio": "pnpm --filter @deeno/db studio",
+        "dev:sync": "git fetch origin && git switch dev && git merge --ff-only origin/dev && git merge --ff-only origin/main"
     },
     "devDependencies": {
         "prettier": "^3.10.3",
