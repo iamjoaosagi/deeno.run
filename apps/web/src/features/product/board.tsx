@@ -31,7 +31,7 @@ const start: Card[] = [
 const hint = "Try it: approve an idea, or ask for one of your own."
 
 const action =
-    "flex size-9 items-center justify-center bg-mist hover:bg-brand hover:text-white"
+    "flex size-9 shrink-0 items-center justify-center bg-mist hover:bg-brand hover:text-white"
 
 /** A small working board: approve an idea, and the team starts on it. */
 export function Board() {
@@ -91,7 +91,7 @@ export function Board() {
 
     return (
         <div>
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <div className="grid gap-2 min-[22rem]:grid-cols-2 lg:grid-cols-4">
                 {columns.map(({ id: column, name }) => {
                     const inColumn = cards.filter(
                         (card) =>
@@ -102,7 +102,7 @@ export function Board() {
                     return (
                         <section
                             key={column}
-                            className="min-h-64 bg-[#dde7f4] p-2 lg:min-h-[23rem]"
+                            className="min-h-32 bg-[#dde7f4] p-2 min-[22rem]:min-h-64 lg:min-h-[23rem]"
                         >
                             <h4 className="flex justify-between px-1 pb-2 text-[15px] font-semibold">
                                 {name}
@@ -134,7 +134,7 @@ export function Board() {
                                                 <div className="mt-2 flex gap-1.5">
                                                     <button
                                                         aria-label={`Approve “${card.title}”`}
-                                                        className={`${action} flex-1 gap-1 text-sm font-semibold`}
+                                                        className={`${action} min-w-0 flex-1 shrink gap-1 text-sm font-semibold`}
                                                         onClick={() => {
                                                             if (
                                                                 column ===
@@ -156,7 +156,7 @@ export function Board() {
                                                             }
                                                         }}
                                                     >
-                                                        <Check className="size-4" />
+                                                        <Check className="size-4 shrink-0 max-[24rem]:hidden" />
                                                         Approve
                                                     </button>
 

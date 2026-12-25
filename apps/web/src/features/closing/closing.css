@@ -1,6 +1,9 @@
 /* The painting sits on the bottom edge. The film light is the highest thing in
    it, at 14.7% of the width. The text is in the middle of the sky above that. */
 .closing {
+    /* The same idea as in hero.css. */
+    --headline: clamp(1.9rem, (100vw - 2rem) / 9.25, 3.4rem);
+    --line: calc(var(--headline) * 9.05);
     --art: max(100vw, 60rem);
     --space: clamp(5rem, 8vw, 7.5rem);
     padding-top: var(--space);
@@ -21,6 +24,15 @@
 @media (min-resolution: 1.5dppx), (min-width: 2172px) {
     .closing-art {
         image-rendering: pixelated;
+    }
+}
+/* Wider screens get more of the coast, not larger pixels. */
+@media (min-width: 2173px) {
+    .closing {
+        --art: max(2172px, 100vw * 2172 / 5476);
+    }
+    .closing-art {
+        width: calc(var(--art) * 5476 / 2172);
     }
 }
 /* The grass gets darker, and becomes the footer. */

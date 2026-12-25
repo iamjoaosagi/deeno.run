@@ -144,6 +144,9 @@ await Promise.all(
         "morning.png",
         "library.png",
         "screening.png",
+        "scene-back-wide.png",
+        "scene-front-wide.png",
+        "screening-wide.png",
         ...Object.keys(posters).map((name) => `portraits/${name}.png`),
     ].map(download)
 )
@@ -154,13 +157,23 @@ await Promise.all([
     sharp(from("scene-back.png"))
         .webp({ quality: 88 })
         .toFile(to("src/features/hero/art/back.webp")),
-    cutOut(from("scene-front.png")).then((image) =>
-        image
+    ...[
+        ["front", 2172],
+        ["front-wide", 5476],
+    ].map(async ([name, width]) =>
+        (await cutOut(from(`scene-${name}.png`)))
             // Without the empty rows below the hanging grass.
-            .extract({ left: 0, top: 0, width: 2172, height: 572 })
+            .extract({ left: 0, top: 0, width, height: 572 })
             .webp({ quality: 90, alphaQuality: 100 })
-            .toFile(to("src/features/hero/art/front.webp"))
+            .toFile(to(`src/features/hero/art/${name}.webp`))
     ),
+    // For screens wider than the paintings, see hero.css.
+    sharp(from("scene-back-wide.png"))
+        .webp({ quality: 88 })
+        .toFile(to("src/features/hero/art/back-wide.webp")),
+    sharp(from("screening-wide.png"))
+        .webp({ quality: 88 })
+        .toFile(to("src/features/closing/art/screening-wide.webp")),
     ...Object.entries(heads).map(([name, [left, top, size]]) =>
         sharp(from("team.png"))
             .extract({ left, top, width: size, height: size })
