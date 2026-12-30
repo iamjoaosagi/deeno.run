@@ -16,6 +16,9 @@
         "db:generate": "pnpm --filter @deeno/db generate",
         "db:migrate": "pnpm --filter @deeno/db migrate",
         "db:studio": "pnpm --filter @deeno/db studio",
+        "auth:create": "node --env-file-if-exists=packages/db/.env apps/web/scripts/access.ts create",
+        "auth:list": "node --env-file-if-exists=packages/db/.env apps/web/scripts/access.ts list",
+        "auth:revoke": "node --env-file-if-exists=packages/db/.env apps/web/scripts/access.ts revoke",
         "dev:sync": "git fetch origin && git switch dev && git merge --ff-only origin/dev && git merge --ff-only origin/main"
     },
     "devDependencies": {

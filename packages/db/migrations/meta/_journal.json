@@ -8,6 +8,13 @@
       "when": 1798155819669,
       "tag": "0000_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798651563789,
+      "tag": "0001_auth",
+      "breakpoints": true
     }
   ]
 }

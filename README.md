@@ -2,13 +2,13 @@
 
 The open-source AI marketing team. You give the order, and Deeno and the team learn your brand, watch your market, make your reels and slideshows, and check what worked.
 
-> Early days. Only the website and its waitlist exist so far.
+> Early days. The website, waitlist and private workspace are in place.
 
 ## Structure
 
 | Folder        | What it is                                                    |
 | ------------- | ------------------------------------------------------------- |
-| `apps/web`    | The website and the waitlist for Deeno Cloud                  |
+| `apps/web`    | The public website, waitlist and private workspace            |
 | `packages/db` | The Drizzle schema, client and migrations every app can share |
 
 Things that run on their own go in `apps`, and code they share goes in `packages`. Packages are named `@deeno/<folder>`, and use each other through `workspace:*`. Their `tsconfig.json` extends `tsconfig.base.json`.
@@ -32,11 +32,31 @@ You need [Node 24](https://nodejs.org), [pnpm](https://pnpm.io) and a Postgres d
     pnpm db:migrate
     ```
 
-3. Open the website on http://localhost:3000.
+3. For workspace access, copy `apps/web/.env.example` to `apps/web/.env.local` and set `BETTER_AUTH_SECRET` to the output of `openssl rand -hex 32`. Set `BETTER_AUTH_URL` to the exact origin you'll open in your browser, including the port. The default is `http://localhost:3000`.
+
+4. Run `pnpm auth:create` to create your account. Start the site and open [the login page](http://localhost:3000/login).
 
     ```sh
     pnpm dev
     ```
+
+## Workspace access
+
+Better Auth handles email and password sign-in. The waitlist is public and never grants access. The website only exposes sign-in and sign-out. Each private page or action must call `requireUser()` from `apps/web/src/lib/auth.ts` before accessing private data.
+
+Run these commands from the repository root. They use the database owner connection in `packages/db/.env`. An exported `DATABASE_URL` takes precedence.
+
+| Command            | What it does                                                |
+| ------------------ | ----------------------------------------------------------- |
+| `pnpm auth:create` | Prompts for email, name and a password of 15–128 characters |
+| `pnpm auth:list`   | Lists active and revoked accounts                           |
+| `pnpm auth:revoke` | Removes the password and signs the user out on every device |
+
+To reset a password, revoke access and run `pnpm auth:create` again with the same email. This preserves the user ID. Creating an account with an active email leaves it unchanged.
+
+Sign-in allows five attempts per IP address per minute. Sessions last seven days unless revoked or signed out earlier. The authentication tests run against an in-memory Postgres database.
+
+## Development
 
 | Command            | What it does                                             |
 | ------------------ | -------------------------------------------------------- |
@@ -56,7 +76,7 @@ The website’s images are made from large paintings, which aren’t in git. `pn
 
 ## Deploy the website
 
-1. **Create a login for the website.** It only adds signups to the waitlist, so don't give it your main login. Run this in your database's SQL editor, after `pnpm db:migrate`, with a long random password:
+1. **Create a restricted database login for the website.** After `pnpm db:migrate`, run the following SQL if you're setting up a new database. Choose a long random password.
 
     ```sql
     create role deeno_web login password 'a-long-random-password';
@@ -65,11 +85,11 @@ The website’s images are made from large paintings, which aren’t in git. `pn
     grant select (id), update (promoting, details) on waitlist_signups to deeno_web;
     ```
 
-    This login can't read or change the email addresses, and can't delete anything.
+2. **Grant access to the auth tables.** Run [the auth grants](packages/db/grants/auth.sql) in the SQL editor as the owner. Existing waitlist installations also need this step after the migration. The website can read login records and manage sessions and rate limits. It cannot create accounts or read waitlist email addresses.
 
-2. **Put it in a connection string**: yours, with `deeno_web` and its password in place of your own. To use it on your machine too, save it as `DATABASE_URL` in `apps/web/.env.local`.
+3. **Use the restricted connection string.** Replace the owner login in the connection string with `deeno_web` and its password. To use it locally too, set `DATABASE_URL` in `apps/web/.env.local`.
 
-3. **Import the repository** on [Vercel](https://vercel.com), set the root directory to `apps/web`, and add `DATABASE_URL` to the environment variables.
+4. **Configure [Vercel](https://vercel.com).** Set the root directory to `apps/web`. For each environment, set `DATABASE_URL` to the restricted connection string, `BETTER_AUTH_URL` to that deployment's HTTPS origin and `BETTER_AUTH_SECRET` to a separate random secret. Keep the database owner login on the machine that runs migrations and account commands.
 
 ## License
 
